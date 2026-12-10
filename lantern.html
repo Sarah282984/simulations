@@ -730,9 +730,10 @@ const MDEF=[['QbJ0siXX66M',''],['lmCBYBXSm98','PLMw6Aph0m2druY6BPjjmyMCnl_iEEsfi
 const okId=v=>/^[\w-]{11}$/.test(v),okList=v=>/^[\w-]{10,64}$/.test(v);
 const mItem=(id,list,i)=>({key:rid()+i,id,list:okList(list||'')?list:'',name:'Video '+(i+1),auto:true});
 let M=LS.get('lantern.music',null);
-if(!M||!Array.isArray(M.items))M={items:MDEF.map(([id,l],i)=>mItem(id,l,i)),cur:null,follow:false};
+if(!M||!Array.isArray(M.items))M={items:MDEF.map(([id,l],i)=>mItem(id,l,i)),cur:null,follow:true};
 M.items=M.items.filter(x=>x&&okId(x.id)).map(x=>({key:String(x.key||rid()),id:x.id,list:okList(x.list||'')?x.list:'',name:String(x.name||'Video').slice(0,200),auto:!!x.auto}));
 const saveM=()=>LS.set('lantern.music',M);
+if(!LS.get('lantern.follow1',false)){M.follow=true;saveM();LS.set('lantern.follow1',true)}
 let yt=null,ytP=null;
 function loadYT(){if(ytP)return ytP;ytP=new Promise((ok,no)=>{if(window.YT&&YT.Player)return ok();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();ok()};
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytP=null;no()};document.head.appendChild(sc)});return ytP}
