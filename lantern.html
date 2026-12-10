@@ -748,7 +748,7 @@ async function playItem(key){const it=M.items.find(x=>x.key===key);if(!it)return
   if(yt){try{yt.destroy()}catch(e){}yt=null}
   const w=$('#mWrap');w.hidden=false;w.innerHTML='<div id="mPlayer"></div>';
   const pv={playsinline:1,rel:0};
-  yt=new YT.Player('mPlayer',{host:'https://www.youtube-nocookie.com',videoId:it.id,width:'100%',height:'100%',playerVars:pv,events:{
+  yt=new YT.Player('mPlayer',{host:'https://www.youtube.com',videoId:it.id,width:'100%',height:'100%',playerVars:pv,events:{
     onReady:e=>{try{e.target.playVideo()}catch(x){}},
     onStateChange:e=>{if(e.data===0){try{e.target.seekTo(0,true);e.target.playVideo()}catch(x){}}if(e.data===1&&it.auto){try{const d=e.target.getVideoData();if(d&&d.title){it.name=d.title;it.auto=false;saveM();renderM()}}catch(x){}}},
     onError:e=>mErr(it,`YouTube won't play this one inside the timer (code ${e.data}).`)}});
